@@ -1,0 +1,21 @@
+services:
+  honeygain-daily:
+    build: .
+    image: honeygain-daily:local
+    container_name: honeygain-daily
+    restart: unless-stopped
+    environment:
+      TZ: UTC
+      JWT_TOKEN: ${JWT_TOKEN:-}
+      EMAIL: ${EMAIL:-}
+      PASSWORD: ${PASSWORD:-}
+      DISCORD_WEBHOOK: ${DISCORD_WEBHOOK:-}
+      CLAIM_HOUR: ${CLAIM_HOUR:-23}
+      CLAIM_MINUTE: ${CLAIM_MINUTE:-0}
+      RUN_ON_START: ${RUN_ON_START:-false}
+      RETRIES: ${RETRIES:-3}
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
