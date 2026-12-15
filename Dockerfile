@@ -1,11 +1,12 @@
-FROM python:3.12.16-alpine3.25
+FROM python:3.15.3-alpine3.25
 
 ENV TZ=UTC \
     PYTHONUNBUFFERED=1
 
-RUN adduser -D -u 10001 app
+RUN apk upgrade --no-cache \
+    && adduser -D -u 10001 app
 WORKDIR /app
-COPY claim.py .
+COPY --chown=app:app claim.py .
 USER app
 
 CMD ["python", "/app/claim.py"]

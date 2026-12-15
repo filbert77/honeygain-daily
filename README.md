@@ -1,6 +1,6 @@
 # honeygain-daily
 
-Docker image that claims your Honeygain daily lucky pot ("honeypot") automatically every day at **23:00 UTC**.
+Docker image based on Python 3.15.3 Alpine that claims your Honeygain daily lucky pot ("honeypot") automatically every day at **23:00 UTC**.
 
 Pure Python standard library, no dependencies, runs as a non-root user. The container sleeps until 23:00 UTC, claims, then waits for the next day. It does not need cron.
 
@@ -10,7 +10,7 @@ Pure Python standard library, no dependencies, runs as a non-root user. The cont
 docker run -d --name honeygain-daily --restart unless-stopped \
   -e JWT_TOKEN=your_token \
   -e DISCORD_WEBHOOK=https://discord.com/api/webhooks/... \
-  ftucio/honeygain-daily:latest
+  filbert77/honeygain-daily:latest
 ```
 
 Or with docker compose:
@@ -18,7 +18,7 @@ Or with docker compose:
 ```yaml
 services:
   honeygain-daily:
-    image: ftucio/honeygain-daily:latest
+    image: filbert77/honeygain-daily:latest
     restart: unless-stopped
     environment:
       JWT_TOKEN: ${JWT_TOKEN}
@@ -45,7 +45,7 @@ Log in at <https://dashboard.honeygain.com>, open your browser's developer tools
 
 ## Publishing
 
-The Docker Hub image `ftucio/honeygain-daily:latest` supports `linux/amd64`, `linux/arm64`, and `linux/arm/v7`. Docker selects the matching architecture automatically.
+The Docker Hub image `filbert77/honeygain-daily:latest` supports `linux/amd64`, `linux/arm64`, and `linux/arm/v7`. Docker selects the matching architecture automatically.
 
 Pushing to `main` also builds a multi-arch image and publishes it to `ghcr.io/<owner>/honeygain-daily` through GitHub Actions. No secrets to set up for GHCR, since `GITHUB_TOKEN` is used. To pull that image without logging in, make the package public under your GitHub profile's Packages settings.
 
